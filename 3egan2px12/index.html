@@ -58,7 +58,6 @@ body { background: var(--bg); color: var(--ink); font-family: 'EBG', Georgia, 'T
   <div id="bar">
     <button class="ctl" id="pp" type="button">Pause</button>
     <button class="ctl" id="again" type="button">Von vorn</button>
-    <button class="ctl" id="cc" type="button" aria-pressed="true">Untertitel aus</button>
     <button class="ctl" id="fs" type="button">Vollbild</button>
   </div>
 </div>
@@ -67,7 +66,7 @@ body { background: var(--bg); color: var(--ink); font-family: 'EBG', Georgia, 'T
 const SUBS = [{"t": 2.5, "dur": 7.26, "text": "Es gibt Geschichten, die erzählt man sich nur einmal im Jahr. Diese hier handelt von einem Vorbild."}, {"t": 10.76, "dur": 3.755, "text": "Lieber Herr Professor Kroemer, die Charité sucht Fachkräfte."}, {"t": 14.965, "dur": 6.33, "text": "Und am Nordpol gibt es einen Arbeitgeber, der seit Jahrhunderten keine einzige Kündigung hatte."}, {"t": 21.745, "dur": 6.165, "text": "Also ist eine kleine Delegation hingereist, um herauszufinden, wie er das macht."}, {"t": 28.71, "dur": 9.075, "text": "Die Zahlen: Fluktuation null Prozent. Termintreue hundert Prozent. Und die Belegschaft singt Lieder über ihren Chef."}, {"t": 38.585, "dur": 6.31, "text": "Wohnen? Lebkuchenhäuser in Gehweite zur Werkstatt. Mit Kamin und Blick auf die Rentierweide."}, {"t": 45.345, "dur": 3.24, "text": "In Berlin wäre das ein echtes Argument."}, {"t": 49.385, "dur": 6.08, "text": "Stellenausschreibungen? Gibt es keine. Die Elfen bewerben sich nicht. Sie sind einfach da."}, {"t": 56.365, "dur": 4.13, "text": "Und das Geheimnis? Der Chef macht sich jedes Jahr persönlich ein Bild."}, {"t": 60.945, "dur": 4.29, "text": "In jedem Haushalt. Und er fragt jeden, was er sich wünscht."}, {"t": 66.235, "dur": 7.0, "text": "Die Delegation war begeistert. Die Bauabteilung prüft schon, wie viele Schornsteine der Campus Mitte braucht."}, {"t": 74.235, "dur": 3.27, "text": "Zum Schluss ein Angebot: Chief Happiness Officer an der Charité, mit neun Rentierstellplätzen und Heu-Ladestation."}, {"t": 77.955, "dur": 10.91, "text": "Der Weihnachtsmann hat höflich abgelehnt. Er hat am 24. Dezember Dienst."}, {"t": 90.065, "dur": 1.68, "text": "Damit ist er in guter Gesellschaft."}, {"t": 92.195, "dur": 3.47, "text": "Was die Charité ausmacht, sieht man an Heiligabend:"}, {"t": 96.115, "dur": 3.75, "text": "in den Rettungsstellen, auf den Stationen, in den Laboren."}, {"t": 100.315, "dur": 5.62, "text": "Wenn wir für diese Menschen ein guter Arbeitgeber sind, brauchen wir keinen Nordpol."}, {"t": 107.2, "text": "Und ehrlich gesagt: Vieles von dem, was der Weihnachtsmann kann, können wir auch."}, {"t": 112.6, "text": "Wir zahlen nach Tarif – und wir haben einen eigenen Tarifvertrag für die Gesundheitsfachberufe,"}, {"t": 118.76, "text": "erstritten von denen, die hier arbeiten."}, {"t": 121.4, "text": "Wir haben eine eigene Strategie für künstliche Intelligenz,"}, {"t": 124.9, "text": "während anderswo noch beraten wird, ob man sie überhaupt einsetzen darf."}, {"t": 129.5, "text": "In der Forschung stehen zwei Exzellenzcluster unter Charité-Leitung: NeuroCure"}, {"t": 135.0, "text": "und, seit Januar neu, ImmunoPreCept – gefördert mit bis zu zehn Millionen Euro im Jahr, in der Berlin University Alliance."}, {"t": 143.8, "text": "Und im Newsweek-Ranking 2026 ist die Charité das achtbeste Krankenhaus der Welt."}, {"t": 150.4, "text": "In Europa das zweitbeste. Das alles, obwohl uns das Land Berlin seit Jahren unterfinanziert."}, {"t": 157.6, "text": "Der Weihnachtsmann hat eine Werkstatt am Nordpol. Wir haben die Menschen, die hier jeden Tag arbeiten. Das reicht."}, {"t": 169.534, "text": "Frohe Weihnachten, Herr Professor Kroemer."}];
 const stage = document.getElementById('stage'), v = document.getElementById('film'), sub = document.getElementById('sub');
 const $ = id => document.getElementById(id);
-let subsOn = true, last = '', idle;
+let subsOn = false, last = '', idle;
 function wake() {
   stage.classList.add('active');
   clearTimeout(idle);
@@ -97,7 +96,7 @@ v.addEventListener('pause', () => { $('pp').textContent = 'Weiter'; stage.classL
 v.addEventListener('ended', () => { $('endcard').hidden = false; });
 v.addEventListener('waiting', () => stage.classList.add('buffering'));
 v.addEventListener('playing', () => stage.classList.remove('buffering'));
-$('cc').addEventListener('click', () => { subsOn = !subsOn; $('cc').setAttribute('aria-pressed', subsOn); $('cc').textContent = subsOn ? 'Untertitel aus' : 'Untertitel an'; });
+
 if (!document.fullscreenEnabled || !stage.requestFullscreen) {
   $('fs').addEventListener('click', () => { if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); });
   if (!v.webkitEnterFullscreen) $('fs').hidden = true;
